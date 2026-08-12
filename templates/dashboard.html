@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - QuickNotes{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h2>Hi, {{ username }}</h2>
+  <a class="btn btn-primary" href="/note/new">+ New note</a>
+</div>
+
+<form class="search-bar" action="/search" method="GET">
+  <input type="text" name="q" placeholder="Search your notes...">
+  <button class="btn btn-secondary" type="submit">Search</button>
+</form>
+
+<div class="note-grid">
+  {% for note in notes %}
+  <a class="note-card" href="/note/{{ note['id'] }}">
+    <h3>{{ note['title'] }}</h3>
+    <p>{{ note['content'][:80] }}{% if note['content']|length > 80 %}...{% endif %}</p>
+  </a>
+  {% else %}
+  <p class="muted">You don't have any notes yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ note['title'] }} - QuickNotes{% endblock %}
+{% block content %}
+<article class="note-view">
+  <h2>{{ note['title'] }}</h2>
+  <div class="note-body">{{ note['content']|safe }}</div>
+  <a class="btn btn-secondary" href="/dashboard">Back to dashboard</a>
+</article>
+{% endblock %}

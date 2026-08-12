@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}New Note - QuickNotes{% endblock %}
+{% block content %}
+<section class="form-card">
+  <h2>New note</h2>
+  <form method="POST">
+    <label>Title</label>
+    <input type="text" name="title" required>
+    <label>Content</label>
+    <textarea name="content" rows="8" required></textarea>
+    <button class="btn btn-primary" type="submit">Save note</button>
+  </form>
+</section>
+{% endblock %}

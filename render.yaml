@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: quicknotes
+    env: python
+    buildCommand: "pip install -r requirements.txt && python -c 'from app import init_db; init_db()'"
+    startCommand: "gunicorn app:app"
+    plan: free

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Search - QuickNotes{% endblock %}
+{% block content %}
+<h2>Search results for: {{ q|safe }}</h2>
+<div class="note-grid">
+  {% for note in results %}
+  <a class="note-card" href="/note/{{ note['id'] }}">
+    <h3>{{ note['title'] }}</h3>
+    <p>{{ note['content'][:80] }}</p>
+  </a>
+  {% else %}
+  <p class="muted">No notes matched your search.</p>
+  {% endfor %}
+</div>
+{% endblock %}
