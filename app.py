@@ -91,10 +91,8 @@ def login():
         pw_hash = hashlib.md5(password.encode()).hexdigest()
 
         db = get_db()
-        query = "SELECT * FROM users WHERE username = '{}' AND password = '{}'".format(
-            username, pw_hash
-        )
-        cur = db.execute(query)
+        query = "SELECT * FROM users WHERE username = ? AND password = ?"
+        cur = db.execute(query, (username, pw_hash))
         user = cur.fetchone()
 
         if user:
