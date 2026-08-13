@@ -4,7 +4,7 @@ import os
 from flask import Flask, request, render_template, redirect, session, g, jsonify, make_response
 
 app = Flask(__name__)
-app.secret_key = "qn_dev_secret_2024"  # noqa
+app.secret_key = os.environ["FLASK_SECRET_KEY"]  # noqa
 app.config["DEBUG"] = True
 
 DB_PATH = os.path.join(os.path.dirname(__file__), "quicknotes.db")
