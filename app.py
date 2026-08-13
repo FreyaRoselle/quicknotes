@@ -148,7 +148,7 @@ def view_note(note_id):
     if not session.get("user_id"):
         return redirect("/login")
     db = get_db()
-    note = db.execute("SELECT * FROM notes WHERE id = ?", (note_id,)).fetchone()
+    note = db.execute("SELECT * FROM notes WHERE id = ? AND user_id = ?", (note_id, session["user_id"])).fetchone()
     if note is None:
         return render_template("404.html"), 404
     return render_template("note.html", note=note)
